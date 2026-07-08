@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiori's Pizzaria | Order Online | Pittsburgh & McMurray, PA</title>
+    <meta name="description" content="Order online from Fiori's Pizzaria — family-owned since 1985. Hand-tossed pizza, calzones, hoagies & more. 2 locations in Pittsburgh & McMurray. Ready in 20-30 min.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red: #C62828;
+            --red-dark: #8E1A1A;
+            --red-light: #FFEBEE;
+            --cream: #FFF8F0;
+            --cream-dark: #F5E6D3;
+            --charcoal: #1A1A1A;
+            --gold: #D4A853;
+            --gold-light: #F0D78C;
+            --white: #FFFFFF;
+            --green: #2E7D32;
+            --shadow: 0 4px 30px rgba(0,0,0,0.08);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+            --radius: 16px;
+            --radius-lg: 24px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+        .nav.scrolled {
+            background: rgba(255, 248, 240, 0.97);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            padding: 0.6rem 2rem;
+        }
+        .nav-logo-img {
+            height: 52px;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+            transition: all 0.3s;
+        }
+        .nav.scrolled .nav-logo-img {
+            filter: none;
+            height: 48px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav.scrolled .nav-links a {
+            color: var(--charcoal);
+            text-shadow: none;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta {
+            background: var(--red);
+            color: var(--white) !important;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(198,40,40,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .nav-cta:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(198,40,40,0.4);
+        }
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+        .nav.scrolled .mobile-menu-btn { color: var(--charcoal); }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26,26,26,0.88) 0%, rgba(198,40,40,0.75) 100%);
+            z-index: 2;
+        }
+        .hero-bg-img {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/a5dd00f34831baa64af909800c381b362724004a.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            filter: blur(1px);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            color: var(--white);
+            padding: 2rem;
+            max-width: 900px;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(46,125,50,0.25);
+            border: 1px solid rgba(76,175,80,0.5);
+            color: #81C784;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            backdrop-filter: blur(10px);
+        }
+        .hero-badge .dot {
+            width: 8px; height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%,100% { opacity:1; transform:scale(1); }
+            50% { opacity:0.5; transform:scale(1.2); }
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.05;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        .hero h1 span { color: var(--gold); display: block; }
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 580px;
+            margin-left: auto; margin-right: auto;
+        }
+        .hero-trust {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+        .hero-trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+            box-shadow: 0 8px 30px rgba(198,40,40,0.4);
+        }
+        .btn-primary:hover {
+            background: var(--red-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(198,40,40,0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255,255,255,0.35);
+        }
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--white);
+            transform: translateY(-3px);
+        }
+        .btn-white {
+            background: var(--white);
+            color: var(--red);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+        .btn-white:hover {
+            background: var(--cream);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            color: var(--white);
+            opacity: 0.6;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+        @keyframes bounce {
+            0%,20%,50%,80%,100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ===== TRUST BAR ===== */
+        .trust-bar {
+            background: var(--white);
+            padding: 2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .trust-bar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+        .trust-icon {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--red-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* ===== SECTIONS ===== */
+        section { padding: 5rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--charcoal);
+            margin-bottom: 0.8rem;
+        }
+        .section-desc {
+            color: #666;
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== ORDER ONLINE ===== */
+        .order-online {
+            background: var(--white);
+            padding: 4rem 2rem;
+        }
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .order-card {
+            background: var(--cream);
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--charcoal);
+        }
+        .order-card:hover {
+            border-color: var(--red);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .order-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .order-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .order-card p {
+            color: #777;
+            font-size: 0.95rem;
+        }
+        .order-card .tag {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== STORY ===== */
+        .story { background: var(--white); }
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .story-images { position: relative; }
+        .story-img-main {
+            width: 100%;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            object-fit: cover;
+            aspect-ratio: 4/5;
+        }
+        .story-img-float {
+            position: absolute;
+            bottom: -2rem; right: -2rem;
+            width: 55%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 4px solid var(--white);
+            object-fit: cover;
+            aspect-ratio: 4/3;
+        }
+        .story-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+        .story-content p {
+            color: #555;
+            font-size: 1.05rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+        }
+        .story-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        .stat { text-align: center; }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--red);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ===== MENU ===== */
+        .menu-section { background: var(--cream); }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+        .menu-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .menu-card-img-wrap {
+            overflow: hidden;
+            height: 200px;
+        }
+        .menu-card-img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        .menu-card:hover .menu-card-img { transform: scale(1.05); }
+        .menu-card-body { padding: 1.3rem; }
+        .menu-card-tag {
+            display: inline-block;
+            background: var(--red);
+            color: var(--white);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.6rem;
+        }
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+        .menu-card p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+        .menu-cta { text-align: center; margin-top: 2.5rem; }
+
+        /* ===== GALLERY ===== */
+        .gallery { background: var(--charcoal); }
+        .gallery .section-title { color: var(--white); }
+        .gallery .section-desc { color: rgba(255,255,255,0.6); }
+        .gallery-masonry {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 220px;
+            gap: 1rem;
+        }
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1.5rem 1rem 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .gallery-item:hover::after { opacity: 1; }
+        .gallery-item.span-2 { grid-column: span 2; }
+        .gallery-item.span-2-row { grid-row: span 2; }
+
+        /* ===== LOCATIONS ===== */
+        .locations { background: var(--white); }
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+        .location-card {
+            background: var(--cream);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            border: 2px solid transparent;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .location-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .location-card.featured {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, var(--cream) 0%, rgba(212,168,83,0.1) 100%);
+        }
+        .location-badge {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--charcoal);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .location-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            margin-bottom: 0.4rem;
+        }
+        .location-address {
+            color: #666;
+            margin-bottom: 1.2rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .location-hours { margin-bottom: 1.5rem; }
+        .location-hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            font-size: 0.9rem;
+        }
+        .location-hours-row:last-child { border-bottom: none; }
+        .location-hours-row .day { color: #888; }
+        .location-hours-row .time { color: var(--charcoal); font-weight: 600; }
+        .location-actions {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        .location-btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .location-btn-primary {
+            background: var(--red);
+            color: var(--white);
+        }
+        .location-btn-primary:hover { background: var(--red-dark); }
+        .location-btn-outline {
+            background: transparent;
+            color: var(--charcoal);
+            border: 1.5px solid #ddd;
+        }
+        .location-btn-outline:hover { border-color: var(--red); color: var(--red); }
+        .location-note {
+            margin-top: 1.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 500;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews { background: var(--cream); }
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .google-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--white);
+            padding: 1.2rem 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+        .google-rating-stars {
+            color: var(--gold);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+        .google-rating-score {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+        .google-rating-count {
+            color: #888;
+            font-size: 0.9rem;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .review-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .review-stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 0.8rem; }
+        .review-text {
+            font-size: 1rem;
+            color: #444;
+            line-height: 1.7;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+        }
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .review-avatar {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .review-name { font-weight: 600; color: var(--charcoal); font-size: 0.95rem; }
+        .review-verified { font-size: 0.8rem; color: #888; }
+
+        /* ===== BUSINESS FEATURES ===== */
+        .features { background: var(--white); }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .feature-card {
+            background: var(--cream);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .feature-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.4rem;
+        }
+        .feature-card p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* ===== CTA BANNER ===== */
+        .cta-banner {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-banner::before {
+            content: '';
+            position: absolute;
+            top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .cta-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-trust {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--charcoal);
+            color: rgba(255,255,255,0.7);
+            padding: 4rem 2rem 2rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand img {
+            height: 60px;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1);
+        }
+        .footer-brand p { line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .footer-social { display: flex; gap: 0.8rem; }
+        .footer-social a {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .footer-social a:hover { background: var(--red); transform: translateY(-3px); }
+        .footer-col h4 {
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.7rem; }
+        .footer-col a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--gold); }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: block; }
+            .story-grid { grid-template-columns: 1fr; }
+            .story-img-float { display: none; }
+            .gallery-masonry { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+            .gallery-item.span-2 { grid-column: span 2; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .gallery-masonry { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+            .gallery-item.span-2, .gallery-item.span-2-row { grid-column: span 1; grid-row: span 1; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; align-items: center; }
+            .btn { width: 100%; justify-content: center; }
+            .trust-bar-inner { flex-direction: column; text-align: center; }
+            .location-actions { flex-direction: column; }
+            .location-btn { width: 100%; justify-content: center; }
+            section { padding: 3rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" id="nav">
+        <a href="#home">
+            <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/d71f1a6056236ce6eb0e285caf8d3465ca6e5b23.png" alt="Fiori's Pizzaria" class="nav-logo-img">
+        </a>
+        <ul class="nav-links">
+            <li><a href="#order">Order</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#locations">Locations</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="tel:724-941-5910" class="nav-cta">🍕 Order Online</a></li>
+        </ul>
+        <button class="mobile-menu-btn">☰</button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="hero-bg-img"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="dot"></span>
+                Open Now — Ready in 20-30 Min
+            </div>
+            <h1>Fiori's <span>Pizzaria</span></h1>
+            <p class="hero-subtitle">Hand-tossed, all-natural pizza made fresh every day by a true Italian family. Two locations serving Pittsburgh since 1985.</p>
+            <div class="hero-trust">
+                <span class="hero-trust-item">⏱️ Ready in 20–30 Min</span>
+                <span class="hero-trust-item">👨‍👩‍👧 Family Owned Since 1985</span>
+                <span class="hero-trust-item">🍕 Fresh Dough Daily</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="tel:724-941-5910" class="btn btn-primary">🍕 Order Online</a>
+                <a href="#locations" class="btn btn-outline">📍 Find a Location</a>
+                <a href="#menu" class="btn btn-outline">📋 View Menu</a>
+            </div>
+        </div>
+        <div class="hero-scroll" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar">
+        <div class="trust-bar-inner">
+            <div class="trust-item">
+                <span class="trust-icon">⏱️</span>
+                <div>
+                    <div style="font-weight:700;">Ready in 20–30 Min</div>
+                    <div style="font-size:0.8rem;color:#888;">Fast, fresh pickup</div>
+                </div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">👨‍👩‍👧</span>
+                <div>
+                    <div style="font-weight:700;">Family Owned</div>
+                    <div style="font-size:0.8rem;color:#888;">Since 1985</div>
+                </div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">🍕</span>
+                <div>
+                    <div style="font-weight:700;">Fresh Dough Daily</div>
+                    <div style="font-size:0.8rem;color:#888;">Hand-tossed</div>
+                </div>
+            </div>
+            <div class="trust-item">
+                <span class="trust-icon">⭐</span>
+                <div>
+                    <div style="font-weight:700;">4.8 Google Rating</div>
+                    <div style="font-size:0.8rem;color:#888;">2,500+ reviews</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER ONLINE -->
+    <section class="order-online" id="order">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Order Now</span>
+                <h2 class="section-title">How Would You Like to Order?</h2>
+                <p class="section-desc">Pick your preferred way. We'll have it ready in 20–30 minutes.</p>
+            </div>
+            <div class="order-grid">
+                <a href="tel:724-941-5910" class="order-card fade-in">
+                    <div class="icon">📞</div>
+                    <h3>Call to Order</h3>
+                    <p>Speak directly with our team. Fast, friendly service.</p>
+                    <span class="tag">(724) 941-5910</span>
+                </a>
+                <a href="#" class="order-card fade-in">
+                    <div class="icon">🌐</div>
+                    <h3>Order Online</h3>
+                    <p>Place your order through our secure online system.</p>
+                    <span class="tag">Coming Soon</span>
+                </a>
+                <a href="#locations" class="order-card fade-in">
+                    <div class="icon">🚗</div>
+                    <h3>Walk-In / Pickup</h3>
+                    <p>Come on in! Dine with us or grab your order to go.</p>
+                    <span class="tag">2 Locations</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-images fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/6db7c26a0e93523086690cc0ea08898060f138fc.jpg" alt="Fiori's McMurray Dining Room" class="story-img-main">
+                    <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/a5dd00f34831baa64af909800c381b362724004a.jpg" alt="Fiori's Fresh Pizza" class="story-img-float">
+                </div>
+                <div class="story-content fade-in">
+                    <span class="section-label">Our Story</span>
+                    <h2>A True Italian Family Tradition</h2>
+                    <p>For over 30 years, Fiori's Pizzaria has been serving the Pittsburgh area with authentic, hand-tossed pizza made from all-natural ingredients. What started as a small family dream has grown into two beloved locations in Brookline and McMurray.</p>
+                    <p>Every pizza is crafted with care, every calzone folded with precision, and every customer treated like family. When you walk through our doors, you're not just getting a meal — you're experiencing decades of Italian culinary tradition.</p>
+                    <div class="story-stats">
+                        <div class="stat">
+                            <div class="stat-number">30+</div>
+                            <div class="stat-label">Years</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">2</div>
+                            <div class="stat-label">Locations</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">∞</div>
+                            <div class="stat-label">Smiles</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Our Menu</span>
+                <h2 class="section-title">Tasty Menu Items</h2>
+                <p class="section-desc">From traditional hand-tossed pizza to authentic Italian pasta — everything made fresh daily.</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-card fade-in">
+                    <div class="menu-card-img-wrap">
+                        <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/5d20102a6c3b7bc0f485a53f30d3d5a2712e7144.jpg" alt="Traditional Pizza" class="menu-card-img">
+                    </div>
+                    <div class="menu-card-body">
+                        <span class="menu-card-tag">Signature</span>
+                        <h3>Traditional Pizza</h3>
+                        <p>Hand-tossed, all-natural dough with our secret family sauce and premium mozzarella.</p>
+                    </div>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-img-wrap">
+                        <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/feced429b31d235cf5c7119cb27f9ea65b31aebd.jpg" alt="White Pizza & Italian Salad" class="menu-card-img">
+                    </div>
+                    <div class="menu-card-body">
+                        <span class="menu-card-tag">Fan Favorite</span>
+                        <h3>White Pizza</h3>
+                        <p>Ricotta, mozzarella, and garlic olive oil base with fresh herbs and parmesan.</p>
+                    </div>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-img-wrap">
+                        <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/c366421093d6100017d2084eb47ac89b67e80be3.jpg" alt="Calzone" class="menu-card-img">
+                    </div>
+                    <div class="menu-card-body">
+                        <span class="menu-card-tag">Classic</span>
+                        <h3>Calzones</h3>
+                        <p>Stuffed with ricotta, mozzarella, and your choice of premium toppings.</p>
+                    </div>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-img-wrap">
+                        <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/feced429b31d235cf5c7119cb27f9ea65b31aebd.jpg" alt="Hoagies & Pasta" class="menu-card-img">
+                    </div>
+                    <div class="menu-card-body">
+                        <span class="menu-card-tag">Hearty</span>
+                        <h3>Hoagies & Pastas</h3>
+                        <p>Fresh-baked rolls and traditional Italian pasta with house-made sauces.</p>
+                    </div>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-img-wrap">
+                        <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/feced429b31d235cf5c7119cb27f9ea65b31aebd.jpg" alt="Italian Salad" class="menu-card-img">
+                    </div>
+                    <div class="menu-card-body">
+                        <span class="menu-card-tag">Fresh</span>
+                        <h3>Italian Salad</h3>
+                        <p>Crisp greens, ripe tomatoes, olives, and our house-made Italian dressing.</p>
+                    </div>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-card-img-wrap">
+                        <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/5d20102a6c3b7bc0f485a53f30d3d5a2712e7144.jpg" alt="Wings & Appetizers" class="menu-card-img">
+                    </div>
+                    <div class="menu-card-body">
+                        <span class="menu-card-tag">Popular</span>
+                        <h3>Wings & Appetizers</h3>
+                        <p>Perfect for sharing. Crispy wings, garlic bread, and more.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-cta fade-in">
+                <a href="tel:724-941-5910" class="btn btn-primary">📋 Call for Full Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label" style="color: var(--gold);">Gallery</span>
+                <h2 class="section-title">See What We're Serving</h2>
+                <p class="section-desc">Real photos from our kitchens, dining rooms, and happy customers.</p>
+            </div>
+            <div class="gallery-masonry">
+                <div class="gallery-item span-2 fade-in" data-label="Traditional Pizza">
+                    <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/5d20102a6c3b7bc0f485a53f30d3d5a2712e7144.jpg" alt="Pepperoni & Sausage Pizza">
+                </div>
+                <div class="gallery-item span-2-row fade-in" data-label="McMurray Dining Room">
+                    <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/6db7c26a0e93523086690cc0ea08898060f138fc.jpg" alt="Fiori's McMurray Interior">
+                </div>
+                <div class="gallery-item fade-in" data-label="Fresh Pizza">
+                    <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/a5dd00f34831baa64af909800c381b362724004a.jpg" alt="Cheese Pizza">
+                </div>
+                <div class="gallery-item fade-in" data-label="Calzone">
+                    <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/c366421093d6100017d2084eb47ac89b67e80be3.jpg" alt="Veggie Calzone">
+                </div>
+                <div class="gallery-item span-2 fade-in" data-label="Pizza, Salad & Wine">
+                    <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/feced429b31d235cf5c7119cb27f9ea65b31aebd.jpg" alt="Fiori's Pizza with Salad and Wine">
+                </div>
+                <div class="gallery-item fade-in" data-label="Dining Area">
+                    <img src="https://kimi-web-img.moonshot.cn/img/dynamic-media-cdn.tripadvisor.com/79317793bb26cfb0799fb20160b1ab73f68b69a3.jpg" alt="Fiori's Interior">
+                </div>
+                <div class="gallery-item fade-in" data-label="Counter & Menu Boards">
+                    <img src="https://kimi-web-img.moonshot.cn/img/s3-media0.fl.yelpcdn.com/3c7ae2d159fd09f1c2db40186e4ff11909c275f8.jpg" alt="Fiori's Counter">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section class="locations" id="locations">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">Visit Us</span>
+                <h2 class="section-title">2 Convenient Locations</h2>
+                <p class="section-desc">Great service, excellent meals, and reasonable prices at both Pittsburgh-area locations.</p>
+            </div>
+            <div class="locations-grid">
+                <div class="location-card featured fade-in">
+                    <span class="location-badge">🍺 Beer & Wine Available</span>
+                    <h3>McMurray</h3>
+                    <p class="location-address">📍 3801 Washington Road<br>McMurray, PA 15317</p>
+                    <div class="location-hours">
+                        <div class="location-hours-row">
+                            <span class="day">Sunday – Thursday</span>
+                            <span class="time">11:00 AM – 11:00 PM</span>
+                        </div>
+                        <div class="location-hours-row">
+                            <span class="day">Friday – Saturday</span>
+                            <span class="time">11:00 AM – 12:00 AM</span>
+                        </div>
+                    </div>
+                    <div class="location-actions">
+                        <a href="tel:724-941-5910" class="location-btn location-btn-primary">📞 (724) 941-5910</a>
+                        <a href="https://maps.google.com/?q=3801+Washington+Road+McMurray+PA+15317" target="_blank" class="location-btn location-btn-outline">🗺️ Google Maps</a>
+                    </div>
+                    <p class="location-note">✨ Serving beer and wine at this location only</p>
+                </div>
+                <div class="location-card fade-in">
+                    <span class="location-badge">🏆 Original Location</span>
+                    <h3>Brookline (Pittsburgh)</h3>
+                    <p class="location-address">📍 Brookline, Pittsburgh, PA</p>
+                    <div class="location-hours">
+                        <div class="location-hours-row">
+                            <span class="day">Sunday – Thursday</span>
+                            <span class="time">11:00 AM – 11:00 PM</span>
+                        </div>
+                        <div class="location-hours-row">
+                            <span class="day">Friday – Saturday</span>
+                            <span class="time">11:00 AM – 12:00 AM</span>
+                        </div>
+                    </div>
+                    <div class="location-actions">
+                        <a href="tel:412-343-7788" class="location-btn location-btn-primary">📞 (412) 343-7788</a>
+                        <a href="https://maps.google.com/?q=Brookline+Pittsburgh+PA" target="_blank" class="location-btn location-btn-outline">🗺️ Google Maps</a>
+                    </div>
+                    <p class="location-note">The original Fiori's — where it all began in 1985</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="reviews-header fade-in">
+                <div class="google-rating">
+                    <span class="google-rating-stars">★★★★★</span>
+                    <span class="google-rating-score">4.8</span>
+                    <span class="google-rating-count">/ 5 — 2,500+ Happy Customers</span>
+                </div>
+                <h2 class="section-title" style="margin-top:1.5rem;">What Our Customers Say</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"This is the best pizza I've ever had. I visited the area and was recommended to try this pizza establishment and I'm so glad I did. Visiting Pittsburgh is worth it alone just to be able to eat here."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">E</div>
+                        <div>
+                            <div class="review-name">Eric U.</div>
+                            <div class="review-verified">✓ Verified Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"The best pizza!! And not to mention how awesome that whole crew is. They work hard, fast and together. Love the team work and friendliness. They are always busy."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">M</div>
+                        <div>
+                            <div class="review-name">Marlene B.</div>
+                            <div class="review-verified">✓ Verified Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Best pizza ever! The toppings are fresh, the crust crispy, and the sauce delectable. If you eat here you will not be disappointed. It looks like a hole in the wall mom-and-pop joint. But everything here is wonderfully delicious."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">W</div>
+                        <div>
+                            <div class="review-name">William B.</div>
+                            <div class="review-verified">✓ Verified Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"This place was awesome!! Such a great local spot. The pizza was the best I've had in a very long time. Just wish I lived closer."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">L</div>
+                        <div>
+                            <div class="review-name">Lee N.</div>
+                            <div class="review-verified">✓ Verified Google Review</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUSINESS FEATURES -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-label">More From Fiori's</span>
+                <h2 class="section-title">More Than Just Pizza</h2>
+                <p class="section-desc">Discover everything Fiori's has to offer beyond our famous pies.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎉</div>
+                    <h3>Catering</h3>
+                    <p>Feed the whole crew. Party trays, pizza by the slice, and custom orders.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🎁</div>
+                    <h3>Gift Cards</h3>
+                    <p>The perfect gift for pizza lovers. Available at both locations.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🍺</div>
+                    <h3>Beer & Wine</h3>
+                    <p>Enjoy a cold drink with your meal at our McMurray location.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🍾</div>
+                    <h3>Fiori's Vino</h3>
+                    <p>Our own branded wine — ask about it when you visit!</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">🥡</div>
+                    <h3>Sauces To Go</h3>
+                    <p>Take our signature marinara and pizza sauce home with you.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">📱</div>
+                    <h3>Follow Us</h3>
+                    <p>Stay updated on specials, events, and mouth-watering photos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <h2>Ready to Experience Fiori's?</h2>
+            <p>Come dine with us or take your meal to go. We fix you up!</p>
+            <a href="tel:724-941-5910" class="btn btn-white">🍕 Order Now — (724) 941-5910</a>
+            <div class="cta-trust">
+                <span>⏱️ Ready in 20–30 Min</span>
+                <span>👨‍👩‍👧 Family Owned Since 1985</span>
+                <span>🍕 Fresh Dough Daily</span>
+                <span>⭐ 4.8 Google Rating</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <img src="https://kimi-web-img.moonshot.cn/img/lirp.cdn-website.com/d71f1a6056236ce6eb0e285caf8d3465ca6e5b23.png" alt="Fiori's Pizzaria">
+                    <p>Family-owned and locally-operated pizza restaurants serving Pittsburgh's best Italian cuisine for over 30 years. Hand-tossed, all-natural, made fresh daily.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">f</a>
+                        <a href="#" aria-label="Instagram">IG</a>
+                        <a href="#" aria-label="Yelp">Y</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Order</h4>
+                    <ul>
+                        <li><a href="tel:724-941-5910">Call McMurray</a></li>
+                        <li><a href="tel:412-343-7788">Call Brookline</a></li>
+                        <li><a href="#">Order Online</a></li>
+                        <li><a href="#menu">View Menu</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Locations</h4>
+                    <ul>
+                        <li><a href="https://maps.google.com/?q=3801+Washington+Road+McMurray+PA+15317" target="_blank">McMurray, PA</a></li>
+                        <li><a href="https://maps.google.com/?q=Brookline+Pittsburgh+PA" target="_blank">Brookline, PA</a></li>
+                        <li><a href="#locations">Hours & Directions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">Catering</a></li>
+                        <li><a href="#">Gift Cards</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Fiori's Pizzaria. All rights reserved.</p>
+                <p>Family owned & operated since 1985</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function(e) {
+                const t = document.querySelector(this.getAttribute('href'));
+                if(t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
+            });
+        });
+    </script>
+
+</body>
+</html>
